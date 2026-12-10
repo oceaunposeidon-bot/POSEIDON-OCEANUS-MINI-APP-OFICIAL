@@ -23,3 +23,15 @@ dialog .tg{display:block;text-align:center;background:#e4bf88;color:#10202c;padd
  .mobile nav .consult{grid-column:1/-1;color:#24190d;background:#ffd597;border-color:#f9d28e}
  .mobile nav button{background:linear-gradient(110deg,#502278,#976ac2);border-color:#debefa}
 }
+@media(max-width:699px) and (orientation:portrait){
+ .mobile{grid-template-rows:26px minmax(0,1.05fr) minmax(0,1.24fr) 68px}
+ .mobile .hero{position:relative;isolation:isolate;min-height:0;overflow:hidden;border:1px solid #91bac66b;background:#214253}
+ .mobile .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#0a253e60 66%,#0c2c43df 100%);z-index:-1}
+ .mobile .scene{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;z-index:-2}
+ .hero-title{position:absolute;inset:4% 3% 4% auto;width:40%;display:grid;justify-items:center;align-content:center;gap:5px;text-align:center;text-shadow:0 1px 5px #0e2131}
+ .hero-title svg{width:clamp(31px,8dvh,52px);height:auto;filter:drop-shadow(0 2px 2px #092131b0)}
+ .hero-title strong{color:#fff0bf;font:300 clamp(17px,5.6vw,31px)/.99 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+ .hero-title em{font:400 italic clamp(11px,3.3vw,17px)/1.12 Georgia,serif}
+ .hero-title span{font-size:9px;color:#fff2d5}
+ .mp button{background:radial-gradient(ellipse at 50% 48%,#1d4256,#0a202e 78%);border:0}
+}
