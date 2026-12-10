@@ -1,0 +1,21 @@
+/* Misma lógica visual de los retratos: foto y pie en un solo marco. */
+.oceanus{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.mast,.actions{grid-column:1/-1}
+.cover{grid-column:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0;border-color:#bb965f;background:#081115}
+.cover .cover-photo{min-height:0;min-width:0;display:grid;place-items:center;background:radial-gradient(ellipse at 53% 50%,#173540,#0b1d23 66%,#08161b)}
+.cover .cover-photo>img{width:100%;height:100%;object-fit:contain;object-position:center}
+.cover .brand{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;max-width:none;padding:8px 11px;border:0;border-top:1px solid #a9875b;background:#0d2429;}
+.cover h1{font-size:25px;margin:0;white-space:nowrap}
+.cover .brand .kicker{font-size:9px;letter-spacing:.11em;white-space:nowrap;text-align:right}
+.members{grid-column:2;min-width:0}.plans{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.section-title h2{font-size:24px}.section-title>span{white-space:nowrap;font-size:9px}
+.plan .number::after{content:none}
+.tier-note{font-size:.75em;letter-spacing:.12em;text-transform:uppercase}
+@media(orientation:portrait){
+ .oceanus{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.45fr) minmax(0,1fr) auto}
+ .cover,.members{grid-column:1}
+ .cover .brand{padding:6px 7px}
+ .cover .brand .kicker{font-size:8px;letter-spacing:.06em}
+ .section-title>span{font-size:8px}
+}
+@media(max-width:350px){.cover h1{font-size:22px}.cover .brand .kicker{font-size:7px}}

@@ -1,0 +1,29 @@
+/* Acceso Oceanus: fotografía nocturna y pases de club, sin convertirlos en tarjetas de pago. */
+.oceanus{background:radial-gradient(ellipse at 76% 0%,#193e3d,#071417 68%);grid-template-rows:auto minmax(0,1.68fr) minmax(0,1fr) auto}
+.cover{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr;padding:clamp(16px,3.25vw,56px);align-items:end;background:#0a1b21;min-height:0;border-color:#c09c64}
+.cover::after{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#061318fa,#061318de 24%,#07171b30 58%,transparent 78%),linear-gradient(0deg,#08161b80,transparent 46%)}
+.cover figure{position:absolute;inset:0 0 0 13%;width:auto;height:100%;z-index:-2}
+.cover figure img{width:100%;height:100%;object-fit:cover;object-position:right 35%}
+.brand{max-width:48%;align-self:center;gap:clamp(4px,1.1dvh,14px)}.kicker{color:#a7d4c6}
+h1{font-size:clamp(30px,5.35vw,86px);color:#efd1a2;letter-spacing:-.06em}h1 em{color:#f7eee0}
+.hook{font-size:clamp(17px,2.1vw,31px);font-style:italic;color:#abd7d2}.intro{font-size:clamp(11px,1.16vw,18px);color:#e6e0d3}
+.section-title h2{font-size:clamp(18px,2.18vw,31px)}
+.plan{--rim:#678e86;--accent:#a7d8c6;--wash:#164341;isolation:isolate;overflow:hidden;border:1px solid var(--rim);background:linear-gradient(125deg,var(--wash),#08191d 76%);align-content:space-between;padding:clamp(8px,1.6vw,23px)}
+.plan.standard{--rim:#90aeb3;--accent:#c4dce1;--wash:#284652;background:linear-gradient(125deg,var(--wash),#0d1e25 76%);border-color:var(--rim)}
+.plan.premium{--rim:#bd9b66;--accent:#e6ca97;--wash:#323f2e;background:linear-gradient(125deg,var(--wash),#171f21 76%);border-color:var(--rim)}
+.plan.vip{--rim:#e1bc78;--accent:#ffe2a6;--wash:#503624;background:linear-gradient(125deg,var(--wash),#181d1c 76%);border-color:var(--rim)}
+.plan::before{content:"";position:absolute;z-index:-1;inset:-60% -24% -54% 28%;background:repeating-radial-gradient(ellipse at 80% 50%,#f2d39e23 0 1px,transparent 2px 12px);transform:rotate(-22deg);mask-image:linear-gradient(90deg,transparent 15%,#000)}
+.plan::after{position:absolute;z-index:-1;inset:5px;content:"";border:1px solid #f0cb8b24;pointer-events:none}
+.plan .number{color:var(--accent);font-size:clamp(9px,1.14vw,16px)}.plan .number::after{content:"　/　PASE OCEANUS";font-size:.65em;letter-spacing:.12em}
+.plan strong{font-size:clamp(23px,3.05vw,48px);letter-spacing:-.04em;align-self:center}.plan small{color:#e0e6dd}.arrow{font-size:0;top:11px;right:12px}.arrow::before{content:"›";font:400 23px/1 Georgia;color:var(--accent)}
+.actions .primary{background:#1b3d3c;color:#f2d7a6;border-color:#c19b62}.actions .primary:hover{background:#285451}.secondary button{border-color:#6b8c81}
+@media(orientation:portrait){
+ .oceanus{grid-template-rows:auto minmax(0,1.45fr) minmax(0,1fr) auto}
+ .cover{padding:9px;align-items:end;grid-template-rows:1fr}
+ .cover figure{inset:0}.cover figure img{object-position:right 32%;object-fit:cover}
+ .cover::after{background:linear-gradient(0deg,#061418fb 0%,#071c22e6 23%,#081c223c 48%,transparent 60%)}
+ .brand{align-self:end;max-width:none;gap:3px}.brand h1{font-size:clamp(27px,7.8vw,36px)}h1 em{display:inline}.hook{font-size:15px}.intro{font-size:10px}
+ .brand .kicker{font-size:8.5px}
+ .plan{padding:8px;gap:3px}.plan .number::after{font-size:6.8px}.plan strong{font-size:clamp(21px,6.55vw,31px)}.plan .arrow{top:7px;right:8px}
+}
+@media(orientation:landscape) and (max-height:620px){.cover{padding:8px 20px}.brand{gap:4px}.plan{padding:8px 13px}}

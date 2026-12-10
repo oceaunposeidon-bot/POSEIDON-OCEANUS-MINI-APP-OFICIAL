@@ -1,0 +1,118 @@
+/* Medianoche Oceanus: el metal acentúa, no domina. Los controles conservan el ancho útil. */
+.oceanus{--pearl:#f2e6d0;--sea:#acd7d0;--bronze:#bf9a60;--shadow:#09181c;background:radial-gradient(ellipse at 70% 14%,#193238,#091719 69%);border-color:#92724a}
+.mast{border-bottom-color:#ad8b5b9a}
+.mast .mth-bandera img{filter:saturate(1.19) brightness(1.1)}
+.mast .mth-bandera:is(:hover,[aria-pressed=true]){border-color:#f4d293}
+.cover{border-color:#c5a16b}
+.cover .cover-photo{background:linear-gradient(158deg,#142e35,#09191e 68%)}
+.cover .brand{background:#10282b;padding-block:clamp(5px,1dvh,10px)}
+.cover h1{color:#f0ce94}.cover h1 em{color:#f3eddf}.cover .brand .kicker{color:var(--sea);letter-spacing:.16em}
+.section-title{border-bottom-color:#b29561b3}
+.section-title>span{color:var(--sea)}
+.plan{--pale:#badecf;--rim:#89ada2;--template:#1c4643;border-color:var(--rim);background:linear-gradient(132deg,var(--template),#0a1c21 76%);box-shadow:inset 0 1px #ffffff19}
+.plan.standard{--pale:#ccdde3;--rim:#a1b9c3;--template:#2d4859;background:linear-gradient(132deg,var(--template),#10212a 76%)}
+.plan.premium{--pale:#e5d0a5;--rim:#c6aa76;--template:#424737;background:linear-gradient(132deg,var(--template),#15201f 76%)}
+.plan.vip{--pale:#f7db9c;--rim:#e7be7e;--template:#654b2d;background:linear-gradient(132deg,var(--template),#252418 76%)}
+.plan::before{background:repeating-radial-gradient(ellipse at 90% 50%,#d4a87550 0 1px,transparent 1.5px 10px);opacity:.58}
+.plan::after{border-color:#ead2a644}
+.plan .number,.plan .arrow::before{color:var(--pale)}.plan strong{color:var(--pearl)}
+.plan:hover{border-color:#fff0c9;filter:brightness(1.15)}
+.actions{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(4px,.65dvh,8px);padding-top:5px;border-color:#b29561b3}
+.footer-line{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;font:550 clamp(8px,.9vw,12px)/1.14 system-ui,sans-serif;color:#c7d4cb}
+.footer-mark{font-size:.92em;letter-spacing:.12em;color:#b4d4ca}
+.actions .primary{color:#f4e4c4;background:linear-gradient(110deg,#2a5050,#1b383a);border-color:#d5b475;justify-content:space-between;padding-inline:13px}
+.secondary button{justify-content:space-between;padding-inline:8px;background:#172b2f;border-color:#799b92;color:#d6ebe2}
+.secondary button:last-child{border-color:#bc9c66;color:#f0d6a5}
+@media(orientation:portrait){
+ .cover .brand .kicker{letter-spacing:.1em}
+ .actions{grid-template-columns:1fr 1fr;gap:4px}.actions>*{grid-column:1/-1}
+ .footer-line{font-size:8px}
+ .actions .primary,.secondary button{min-height:30px}
+}
+
+/* Cierre: más ancho para la imagen en web; los nombres siguen siendo texto real. */
+@media(orientation:landscape) and (min-width:960px){
+ .oceanus{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+ .cover .brand{padding-inline:15px}
+ .plans .plan{padding:clamp(11px,1.6vw,22px)}
+}
+.cover h1{font-size:25px}
+.section-title h2,.plan strong{font-size:24px}
+@media(orientation:portrait) and (max-width:350px){
+ .cover .brand{flex-wrap:wrap;gap:3px}
+ .section-title>span{white-space:normal;text-align:right}
+}
+@media(orientation:landscape) and (min-width:960px){
+ .oceanus{grid-template-columns:minmax(0,min(74%,calc((100dvh - 142px) * 1.5))) minmax(0,1fr)}
+ .plans .plan{padding-inline:clamp(8px,.9vw,15px)}
+ .section-title>span{font-size:8px;white-space:normal;text-align:right}
+}
+
+/* La web conserva la lectura vertical: un banner y una sola fila de planes debajo. */
+.oceanus{width:calc(100% - clamp(4px,1.4vw,24px));height:100dvh;padding-inline:clamp(7px,1.1vw,17px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto}
+.oceanus>.cover,.oceanus>.members{grid-column:1/-1}
+.cover{align-items:stretch;gap:0;padding:0}
+.cover .cover-photo{position:relative;isolation:isolate;overflow:hidden;background:#0b1c20}
+.cover .cover-photo>img{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain}
+.cover .brand{align-self:stretch}
+.plans{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}
+.plans .plan{min-height:94px;padding:9px 14px;align-content:center;gap:5px}
+.plan .number{font-size:clamp(9px,.9vw,12px)}
+.plan small{font-size:clamp(10px,1.1vw,14px)}
+@media (max-width:650px){
+ .plans{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto}
+ .plans .plan{min-height:61px;padding:5px 9px;gap:3px}
+ .cover .cover-photo::before{display:none}
+ .cover .cover-photo>img{width:100%;height:100%}
+}
+@media (max-width:650px) and (max-height:540px){
+ .oceanus{height:auto;min-height:100dvh;grid-template-rows:auto minmax(168px,1fr) auto auto}
+}
+
+/* Portada más baja: el espacio recuperado pasa a los accesos. */
+@media(min-width:651px){
+ .oceanus{grid-template-rows:auto minmax(0,54dvh) minmax(0,1fr) auto}
+ .plans{grid-template-rows:minmax(0,1fr)}
+ .plans .plan{min-height:0;gap:clamp(5px,1dvh,10px)}
+ .actions .primary,.secondary button{min-height:clamp(38px,6.2dvh,50px)}
+}
+@media(max-width:650px) and (min-height:541px){
+ .oceanus{grid-template-rows:auto minmax(0,44dvh) minmax(0,1fr) auto}
+ .plans{grid-template-rows:repeat(2,minmax(0,1fr))}
+ .plans .plan{min-height:0}
+}
+
+/* La foto es el banner completo, sin paneles de relleno. */
+.cover .cover-photo::before{display:none}
+.cover .cover-photo>img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 6%}
+@media(max-width:650px){
+ .oceanus{grid-template-rows:auto minmax(0,38dvh) minmax(0,1fr) auto}
+ .cover .cover-photo>img{object-position:center 31%}
+}
+@media(max-width:650px) and (max-height:540px){
+ .oceanus{grid-template-rows:auto minmax(168px,1fr) auto auto}
+}
+
+/* La versión móvil muestra la foto fuente entera, sin aplicar zoom. */
+@media(max-width:650px){
+ .oceanus{grid-template-rows:auto minmax(0,44dvh) minmax(0,1fr) auto}
+ .cover .cover-photo{background:#102629}
+ .cover .cover-photo>picture,.cover .cover-photo>picture img{width:100%;height:100%;min-width:0;min-height:0}
+ .cover .cover-photo>picture img{object-fit:contain;object-position:center}
+}
+@media(max-width:650px) and (max-height:540px){
+ .oceanus{grid-template-rows:auto minmax(168px,1fr) auto auto}
+}
+
+/* El retrato está completo. En escritorio se extiende la casa hacia los lados. */
+.cover .cover-photo>picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+.cover .cover-photo>picture img{display:block;width:100%;height:100%;object-fit:contain}
+@media(min-width:651px){
+ .oceanus{--banner-photo:min(calc((100vw - 2 * clamp(7px,1.1vw,17px) - clamp(4px,1.4vw,24px) - 4px) / 3),57dvh);grid-template-rows:auto minmax(0,calc(var(--banner-photo) + 44px)) minmax(0,1fr) auto}
+ .cover .cover-photo{background:#09191e}
+}
+
+/* En móvil solo salen de cuadro los extremos del paisaje. */
+@media(max-width:650px){
+ .cover .cover-photo>picture img{object-fit:cover;object-position:50% center}
+}
