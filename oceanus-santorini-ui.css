@@ -8,7 +8,7 @@ dialog{width:min(390px,calc(100vw - 26px));margin:auto;background:#102532;border
 dialog::backdrop{background:#05121bc9}dialog h2{font:500 27px/1.1 Georgia,serif;margin:0 33px 6px 0}dialog p{line-height:1.45}
 dialog .close{float:right;width:30px;height:30px;padding:0;font-size:20px;background:#0b1f2d;border:1px solid #9f8052}
 dialog .tg{display:block;text-align:center;background:#e4bf88;color:#10202c;padding:10px;font-weight:700}
-@media(max-width:699px) and (orientation:portrait){
+@media(orientation:portrait){
  main{display:block;min-height:480px}
  .panorama{display:none}
  .mobile{width:100%;height:100%;display:grid;padding:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));grid-template-rows:28px auto minmax(0,1fr) 68px;gap:4px;background:linear-gradient(#0d2635,#091722);overflow:hidden}
@@ -23,7 +23,7 @@ dialog .tg{display:block;text-align:center;background:#e4bf88;color:#10202c;padd
  .mobile nav .consult{grid-column:1/-1;color:#24190d;background:#ffd597;border-color:#f9d28e}
  .mobile nav button{background:linear-gradient(110deg,#502278,#976ac2);border-color:#debefa}
 }
-@media(max-width:699px) and (orientation:portrait){
+@media(orientation:portrait){
  .mobile{grid-template-rows:26px minmax(0,1.05fr) minmax(0,1.24fr) 68px}
  .mobile .hero{position:relative;isolation:isolate;min-height:0;overflow:hidden;border:1px solid #91bac66b;background:#214253}
  .mobile .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#0a253e60 66%,#0c2c43df 100%);z-index:-1}
@@ -34,4 +34,32 @@ dialog .tg{display:block;text-align:center;background:#e4bf88;color:#10202c;padd
  .hero-title em{font:400 italic clamp(11px,3.3vw,17px)/1.12 Georgia,serif}
  .hero-title span{font-size:9px;color:#fff2d5}
  .mp button{background:radial-gradient(ellipse at 50% 48%,#1d4256,#0a202e 78%);border:0}
+}
+
+/* Vertical en Android, tablet y ventana alta: conservar la foto y los escudos. */
+@media(orientation:portrait){
+ main{min-height:0}
+ .mobile{
+  --fila-acceso:clamp(29px,5.25dvh,50px);
+  --margen:clamp(5px,1.2vw,14px);
+  padding:max(var(--margen),env(safe-area-inset-top)) max(var(--margen),env(safe-area-inset-right)) max(var(--margen),env(safe-area-inset-bottom)) max(var(--margen),env(safe-area-inset-left));
+  gap:clamp(5px,.85dvh,12px);
+  grid-template-rows:clamp(25px,4.1dvh,45px) minmax(0,1.06fr) minmax(0,1.32fr) calc(2 * var(--fila-acceso) + 6px)
+ }
+ .mobile header{font-size:clamp(9px,1.65vw,16px);padding-inline:clamp(5px,1vw,12px)}
+ .mobile header svg{height:clamp(16px,2.5dvh,28px)}
+ .hero-title{gap:clamp(3px,1.1vw,10px)}
+ .hero-title svg{width:clamp(28px,min(12vw,9dvh),82px)}
+ .hero-title strong{font-size:clamp(15px,min(4.7vw,6dvh),55px)}
+ .hero-title em{font-size:clamp(10px,min(2.85vw,3.5dvh),27px)}
+ .hero-title span{font-size:clamp(9px,1.7vw,16px)}
+ .mp{gap:clamp(4px,1vw,12px)}
+ .mobile nav{grid-template-rows:repeat(2,var(--fila-acceso));gap:6px clamp(5px,1vw,12px)}
+ .mobile nav a,.mobile nav button{font-size:clamp(11px,1.85vw,20px)}
+}
+@media(orientation:portrait) and (max-height:490px){
+ .mobile{--fila-acceso:28px;gap:4px}
+ .hero-title svg{width:25px}
+ .hero-title{gap:2px}
+ .mobile header{font-size:8px}
 }
