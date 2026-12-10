@@ -1,0 +1,19 @@
+/* Insignias fotografiadas sobre tela, con texto HTML de revista. */
+.cover h1,.section-title h2,.plan strong,.actions .primary{font-family:"Baskerville","Times New Roman",Georgia,serif}
+.cover h1{font-size:25px;letter-spacing:.045em;font-variant:small-caps}
+.section-title h2{font-size:24px;letter-spacing:.018em;font-weight:600}
+.plan strong{font-size:24px;text-transform:uppercase;letter-spacing:.035em}
+.plan .plan-emblem{--mark:0%;width:clamp(58px,10.8dvh,95px);height:auto;aspect-ratio:1;display:block;justify-self:center;grid-row:1;background-image:url(insignias-oceanus-documental.webp);background-repeat:no-repeat;background-position:var(--mark) 50%;background-size:400% auto;filter:none;mask-image:radial-gradient(ellipse at 50% 50%,#000 65%,#000d 74%,transparent 94%)}
+.plan.standard .plan-emblem{--mark:33.3333%}
+.plan.premium .plan-emblem{--mark:66.6667%}
+.plan.vip .plan-emblem{--mark:100%}
+.plans .plan{gap:3px}
+.plan small{font-family:system-ui,sans-serif;letter-spacing:.025em}
+@media(max-width:650px){
+ .plan .plan-emblem{width:clamp(38px,8.4dvh,54px)}
+ .plan strong{letter-spacing:.019em}
+ .plans .plan{gap:2px}
+}
+@media(max-width:650px) and (max-height:625px){.plan .plan-emblem{width:39px}}
+@media(max-width:340px){.plan strong{letter-spacing:0}}
+@media (min-width:651px) and (max-height:685px){.plan .plan-emblem{width:clamp(40px,9dvh,61px)}}
