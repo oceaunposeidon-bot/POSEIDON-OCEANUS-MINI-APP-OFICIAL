@@ -11,7 +11,14 @@ html.edicion-final-lista #edicion-final .edicion-lienzo::after{content:"";positi
 }</style>
 
 <!-- MTH-EDICION-FINAL FIN -->
-<style id="ajuste-final-proporciones">@media (orientation:landscape) and (min-width:700px){html.edicion-final-lista,html.edicion-final-lista body{height:100dvh;min-height:0;overflow:hidden}html.edicion-final-lista #edicion-final{position:fixed;inset:0;display:grid;place-items:center;width:100%;height:100dvh;min-height:0;overflow:hidden}html.edicion-final-lista #edicion-final .edicion-lienzo{position:relative;width:min(100vw,177.7778dvh);height:auto;max-height:100dvh;aspect-ratio:16/9;margin:auto}}</style></head><body><svg class="svgdefs" aria-hidden="true"><defs>
+<style id="ajuste-final-proporciones">@media (orientation:landscape) and (min-width:700px){html.edicion-final-lista,html.edicion-final-lista body{height:100dvh;min-height:0;overflow:hidden}html.edicion-final-lista #edicion-final{position:fixed;inset:0;display:grid;place-items:center;width:100%;height:100dvh;min-height:0;overflow:hidden}html.edicion-final-lista #edicion-final .edicion-lienzo{position:relative;width:min(100vw,177.7778dvh);height:auto;max-height:100dvh;aspect-ratio:16/9;margin:auto}}</style><style id="ajuste-oceanus-fiel-20261219">
+@media (orientation:landscape) and (min-width:700px){
+ html.edicion-final-lista #edicion-final .edicion-lienzo.ajuste-oceanus-ancho{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;margin:0}
+ html.edicion-final-lista #edicion-final .edicion-lienzo.ajuste-oceanus-listo::after{display:none}
+ #edicion-final .ajuste-oceanus-listo>img{opacity:0}
+ #edicion-final .oceanus-foto-fiel{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+}
+</style></head><body><svg class="svgdefs" aria-hidden="true"><defs>
 <image id="art" href="oceanus-santorini-final.webp" width="1672" height="941"/>
 <filter id="ampliar" x="-22%" y="-22%" width="145%" height="145%"><feGaussianBlur stdDeviation="12"/></filter>
 <filter id="natural" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".30"/><feComponentTransfer><feFuncR type="linear" slope=".89"/><feFuncG type="linear" slope=".89"/><feFuncB type="linear" slope=".89"/></feComponentTransfer></filter>
@@ -24,4 +31,60 @@ html.edicion-final-lista #edicion-final .edicion-lienzo::after{content:"";positi
 <div class="mp"><button type="button" data-plan="gratis" aria-label="Gratuito · Acceso básico"><img alt="" src="gratuito.webp" decoding="async"></button><button type="button" data-plan="estandar" aria-label="Estándar · Más contenido"><img alt="" src="estandar.webp" decoding="async"></button><button type="button" data-plan="premium" aria-label="Premium · Beneficios especiales"><img alt="" src="premium.webp" decoding="async"></button><button type="button" data-plan="vip" aria-label="VIP · Acceso anticipado"><img alt="" src="vip.webp" decoding="async"></button></div>
 <nav aria-label="Accesos"><a class="consult" href="https://t.me/PoseidonOceanus_Bot">Consultar membresías</a><a href="https://t.me/PoseidonOceanus_Bot">Telegram Stars</a><button type="button" data-plan="vip-action">Planes VIP</button></nav></section>
 </main><dialog id="plan-modal" aria-labelledby="plan-title"><form method="dialog"><button class="close" aria-label="Cerrar">×</button></form><h2 id="plan-title"></h2><p id="plan-desc"></p><a class="tg" href="https://t.me/PoseidonOceanus_Bot">Continuar en Telegram</a></dialog>
-<script>const info={gratis:['Gratuito','Acceso básico'],estandar:['Estándar','Más contenido'],premium:['Premium','Beneficios especiales'],vip:['VIP','Acceso anticipado'],'vip-action':['Planes VIP','Consulta los beneficios y condiciones vigentes en el bot de Poseidón Oceanus.']};const d=document.querySelector('#plan-modal');document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{const v=info[b.dataset.plan];document.querySelector('#plan-title').textContent=v[0];document.querySelector('#plan-desc').textContent=v[1];d.showModal()}));</script></body></html>
+<script>const info={gratis:['Gratuito','Acceso básico'],estandar:['Estándar','Más contenido'],premium:['Premium','Beneficios especiales'],vip:['VIP','Acceso anticipado'],'vip-action':['Planes VIP','Consulta los beneficios y condiciones vigentes en el bot de Poseidón Oceanus.']};const d=document.querySelector('#plan-modal');document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{const v=info[b.dataset.plan];document.querySelector('#plan-title').textContent=v[0];document.querySelector('#plan-desc').textContent=v[1];d.showModal()}));</script><script id="oceanus-ajuste-fiel">
+document.addEventListener('DOMContentLoaded',()=>{
+ const scene=document.querySelector('#edicion-final .edicion-lienzo'),root=document.querySelector('#edicion-final');
+ if(!scene||!root)return;
+ const img=scene.querySelector('img');
+ if(!img)return;
+ const media=matchMedia('(orientation:landscape) and (min-width:700px)');
+ const controls=[...scene.querySelectorAll('.edicion-control')].map(el=>({el,left:parseFloat(el.style.left)/100,width:parseFloat(el.style.width)/100}));
+ let art,canvas;
+ function prepare(){
+  if(art||!img.naturalWidth||!img.naturalHeight)return;
+  const W=img.naturalWidth,H=img.naturalHeight;
+  const sx=W/2104,sy=H/1184;
+  art=document.createElement('canvas');art.width=W;art.height=H;
+  const c=art.getContext('2d');c.drawImage(img,0,0);
+  // Extraer el emblema real de la portada, no redibujarlo.
+  const badge=document.createElement('canvas');badge.width=Math.round(204*sx);badge.height=Math.round(202*sy);
+  const b=badge.getContext('2d');b.save();b.beginPath();b.ellipse(badge.width/2,badge.height/2,badge.width*.495,badge.height*.495,0,0,Math.PI*2);b.clip();
+  b.drawImage(img,1263*sx,66*sy,204*sx,202*sy,0,0,badge.width,badge.height);b.restore();
+  // Relleno local exclusivamente con cielo del mismo archivo.
+  const patch=document.createElement('canvas');patch.width=Math.ceil(216*sx);patch.height=Math.ceil(208*sy);
+  const p=patch.getContext('2d');p.drawImage(img,1038*sx,70*sy,216*sx,179*sy,0,0,patch.width,patch.height);
+  p.globalCompositeOperation='destination-in';p.save();p.translate(patch.width/2,patch.height/2);p.scale(patch.width/2,patch.height/2);
+  const g=p.createRadialGradient(0,0,.91,0,0,1);g.addColorStop(0,'#000');g.addColorStop(.96,'#000');g.addColorStop(1,'transparent');p.fillStyle=g;p.fillRect(-1,-1,2,2);p.restore();
+  c.save();c.beginPath();c.rect(0,68*sy,W,198*sy);c.clip();c.drawImage(patch,1257*sx,63*sy);c.restore();
+  // Conservar el borde superior de las letras que ya era visible.
+  c.drawImage(img,1322*sx,257*sy,27*sx,11*sy,1322*sx,257*sy,27*sx,11*sy);
+  c.drawImage(img,1372*sx,257*sy,25*sx,11*sy,1372*sx,257*sy,25*sx,11*sy);
+  // Más pequeño y centrado sobre el espacio entre la N y la O.
+  const bw=122*sx,bh=121*sy;c.imageSmoothingQuality='high';c.drawImage(badge,1411*sx-bw/2,150*sy-bh/2,bw,bh);
+  canvas=document.createElement('canvas');canvas.className='oceanus-foto-fiel';canvas.setAttribute('aria-hidden','true');scene.insertBefore(canvas,scene.firstChild);
+ }
+ function render(){
+  if(!media.matches){scene.classList.remove('ajuste-oceanus-ancho','ajuste-oceanus-listo');if(canvas)canvas.style.display='none';controls.forEach(({el,left,width})=>{el.style.left=(left*100)+'%';el.style.width=(width*100)+'%'});return}
+  prepare();if(!art||!canvas)return;
+  const rw=root.clientWidth,rh=root.clientHeight;
+  if(!rw||!rh)return;
+  const ratio=art.width/art.height;
+  scene.classList.toggle('ajuste-oceanus-ancho',rw/rh>=ratio);
+  const w=scene.clientWidth,h=scene.clientHeight;if(!w||!h)return;
+  const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);canvas.style.display='block';
+  const c=canvas.getContext('2d');c.imageSmoothingQuality='high';
+  const W=art.width,H=art.height,SW=canvas.width,SH=canvas.height;
+  // Mantener la proporción de los rostros en la zona izquierda; aprovechar el ancho restante a la derecha.
+  const cut=.395, boundary=Math.min(SW*cut,W*cut*SH/H),head=Math.round(H*67/1184),headOut=head*SH/H;
+  c.drawImage(art,0,0,W,head,0,0,SW,headOut);
+  c.drawImage(art,0,head,W*cut,H-head,0,headOut,boundary,SH-headOut);
+  c.drawImage(art,W*cut,head,W*(1-cut),H-head,boundary,headOut,SW-boundary,SH-headOut);
+  const pos=x=>x<=cut?x/cut*boundary/SW:boundary/SW+(x-cut)/(1-cut)*(1-boundary/SW);
+  controls.forEach(({el,left,width})=>{el.style.left=(pos(left)*100)+'%';el.style.width=((pos(left+width)-pos(left))*100)+'%'});
+  scene.classList.add('ajuste-oceanus-listo');
+ }
+ img.addEventListener('load',render);if(img.complete&&img.naturalWidth)render();
+ if(window.ResizeObserver)new ResizeObserver(render).observe(root);
+ window.addEventListener('resize',render);media.addEventListener('change',render);
+},{once:true});
+</script></body></html>
