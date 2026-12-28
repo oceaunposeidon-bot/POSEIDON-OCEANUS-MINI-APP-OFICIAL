@@ -42,6 +42,33 @@ html body .mobile,html.oceanus-aprobado-listo body .mobile{display:flex!importan
 @media(orientation:landscape){#oceanus-aprobado::after{content:"";position:absolute;inset:0;background:url('./poseidon-modelos-integrados.webp') center/100% 100% no-repeat;clip-path:inset(5.2% 0 0);z-index:1;pointer-events:none}#oceanus-aprobado .accion{z-index:2}#oceanus-aprobado .accion:hover{outline:1px solid #f1d28a77;outline-offset:-2px}}
 @media(max-aspect-ratio:1/1){.mobile .hero{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;aspect-ratio:auto!important;gap:6px!important;min-height:0!important}.mobile .scene{aspect-ratio:570/683!important;background:url('./poseidon-modelos-integrados.webp') left bottom/224.56% auto no-repeat!important}.mobile .hero::before{display:none!important}.mobile .hero-title{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:6px!important;gap:5px!important}.mobile .hero-title strong{font:italic 600 24px/1.05 Georgia,serif!important;text-align:center!important}.mobile .hero-title em{font:italic 16px/1.2 Georgia,serif!important}.mobile .hero-title span{font-size:12px!important}.mobile .hero-title svg{display:block!important;width:54px!important;height:54px!important}.mobile nav a,.mobile nav button{border-radius:7px!important}.mobile .mp button{min-height:44px!important}}
 #plan-modal h2{font:600 24px/1.2 Georgia,serif}#plan-modal .tg{min-height:44px;display:grid;place-items:center;border-radius:8px}
+</style><style id="oceanus-pantalla-y-banderas-28dic">
+/* Mantener el lienzo intacto en una pantalla. Sólo el espacio exterior cambia. */
+@media (min-aspect-ratio:16/9) {
+  html.oceanus-aprobado-listo body>main {--lado: max(0px, calc((100vw - 177.7777778dvh) / 2));}
+  html.oceanus-aprobado-listo body>main:before,
+  html.oceanus-aprobado-listo body>main:after {
+    content:""; position:absolute; top:0; bottom:0; width:var(--lado);
+    pointer-events:none; z-index:0; filter:none; opacity:1;
+    background-image:url('./poseidon-modelos-integrados.webp');
+    background-repeat:no-repeat;
+  }
+  html.oceanus-aprobado-listo body>main:before {
+    left:0; right:auto; background-size:calc(var(--lado) * 32) 100%; background-position:left center;
+  }
+  html.oceanus-aprobado-listo body>main:after {
+    right:0; left:auto; background-size:calc(var(--lado) * 160) 100%; background-position:right center;
+  }
+  html.oceanus-aprobado-listo #oceanus-aprobado {z-index:1;}
+}
+@media (orientation:landscape) {
+  html.oceanus-aprobado-listo #oceanus-aprobado::before {
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:url('./poseidon-base-aprobada.jpg') center/100% 100% no-repeat;
+    clip-path:inset(0% 25.4% 94.8% 20.75%);
+    filter:saturate(1.85) brightness(1.23) contrast(1.06);
+  }
+}
 </style></head><body><svg class="svgdefs" aria-hidden="true"><defs>
 <image id="art" href="oceanus-santorini-final.webp" width="1672" height="941"/>
 <filter id="ampliar" x="-22%" y="-22%" width="145%" height="145%"><feGaussianBlur stdDeviation="12"/></filter>
