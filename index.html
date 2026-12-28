@@ -42,6 +42,12 @@ html body .mobile,html.oceanus-aprobado-listo body .mobile{display:flex!importan
 @media(orientation:landscape){#oceanus-aprobado::after{content:"";position:absolute;inset:0;background:url('./poseidon-modelos-integrados.webp') center/100% 100% no-repeat;clip-path:inset(5.2% 0 0);z-index:1;pointer-events:none}#oceanus-aprobado .accion{z-index:2}#oceanus-aprobado .accion:hover{outline:1px solid #f1d28a77;outline-offset:-2px}}
 @media(max-aspect-ratio:1/1){.mobile .hero{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;aspect-ratio:auto!important;gap:6px!important;min-height:0!important}.mobile .scene{aspect-ratio:570/683!important;background:url('./poseidon-modelos-integrados.webp') left bottom/224.56% auto no-repeat!important}.mobile .hero::before{display:none!important}.mobile .hero-title{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:6px!important;gap:5px!important}.mobile .hero-title strong{font:italic 600 24px/1.05 Georgia,serif!important;text-align:center!important}.mobile .hero-title em{font:italic 16px/1.2 Georgia,serif!important}.mobile .hero-title span{font-size:12px!important}.mobile .hero-title svg{display:block!important;width:54px!important;height:54px!important}.mobile nav a,.mobile nav button{border-radius:7px!important}.mobile .mp button{min-height:44px!important}}
 #plan-modal h2{font:600 24px/1.2 Georgia,serif}#plan-modal .tg{min-height:44px;display:grid;place-items:center;border-radius:8px}
+</style><style id="oceanus-panorama-adaptada-28dic">
+html.oceanus-panorama-adaptada #oceanus-aprobado{width:100vw!important;height:100dvh!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}
+html.oceanus-panorama-adaptada #oceanus-aprobado>img{opacity:0!important}
+html.oceanus-panorama-adaptada #oceanus-aprobado::after{display:none!important}
+#oceanus-panorama-lienzo{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.oceanus-panorama-adaptada #oceanus-panorama-lienzo{display:block}
 </style></head><body><svg class="svgdefs" aria-hidden="true"><defs>
 <image id="art" href="oceanus-santorini-final.webp" width="1672" height="941"/>
 <filter id="ampliar" x="-22%" y="-22%" width="145%" height="145%"><feGaussianBlur stdDeviation="12"/></filter>
@@ -135,4 +141,70 @@ function start(){try{render();}catch(e){console.error("Oceanus:",e);}}
 if(img.complete)start();else img.addEventListener("load",start,{once:true});
 window.addEventListener("resize",start);if(window.ResizeObserver)new ResizeObserver(start).observe(root);
 })();
-</script><script id="oceanus-activar-aprobado">(()=>{const i=document.getElementById('oceanus-aprobado-foto');i.addEventListener('load',()=>{if(i.naturalWidth===1280&&i.naturalHeight===720)document.documentElement.classList.add('oceanus-aprobado-listo')},{once:true});i.src='./poseidon-base-aprobada.jpg';})();</script><script>(()=>{const im=document.getElementById('oceanus-aprobado-foto');if(!im)return;const sync=()=>{if(im.src)document.documentElement.style.setProperty('--oceanus-fondo','url("'+im.src+'")')};im.addEventListener('load',sync);if(im.complete)sync()})();</script><a id="portal-return-22" href="https://oceaunposeidon-bot.github.io/MTH-PORTAL/">← Volver al Portal</a><script src="https://telegram.org/js/telegram-web-app.js" defer></script><script>document.addEventListener('DOMContentLoaded',()=>{const tg=window.Telegram?.WebApp;if(!tg)return;try{tg.ready();tg.expand()}catch{}document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://t.me/"]');if(a&&tg.initData){try{tg.openTelegramLink(a.href);e.preventDefault()}catch{}}});},{once:true});</script></body></html>
+</script><script id="oceanus-activar-aprobado">(()=>{const i=document.getElementById('oceanus-aprobado-foto');i.addEventListener('load',()=>{if(i.naturalWidth===1280&&i.naturalHeight===720)document.documentElement.classList.add('oceanus-aprobado-listo')},{once:true});i.src='./poseidon-base-aprobada.jpg';})();</script><script>(()=>{const im=document.getElementById('oceanus-aprobado-foto');if(!im)return;const sync=()=>{if(im.src)document.documentElement.style.setProperty('--oceanus-fondo','url("'+im.src+'")')};im.addEventListener('load',sync);if(im.complete)sync()})();</script><a id="portal-return-22" href="https://oceaunposeidon-bot.github.io/MTH-PORTAL/">← Volver al Portal</a><script src="https://telegram.org/js/telegram-web-app.js" defer></script><script>document.addEventListener('DOMContentLoaded',()=>{const tg=window.Telegram?.WebApp;if(!tg)return;try{tg.ready();tg.expand()}catch{}document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://t.me/"]');if(a&&tg.initData){try{tg.openTelegramLink(a.href);e.preventDefault()}catch{}}});},{once:true});</script><script id="oceanus-panorama-responsive-28dic">(()=>{"use strict";
+const root=document.getElementById("oceanus-aprobado"),original=document.getElementById("oceanus-aprobado-foto");
+if(!root||!original)return;
+const doc=document.documentElement,W=1672,H=941,head=Math.round(H*.052);
+const layers={
+header:[[331,344,.28],[1250,1290,.72]],
+upper:[[740,750,.43],[1600,1625,.57]],
+upper2:[[802,830,.43],[1600,1625,.57]],
+cards:[[925,934,.29],[1146,1156,.29],[1372,1382,.29],[1600,1625,.13]],
+consult:[[789,882,.55],[1510,1540,.32],[1600,1625,.13]],
+bottom:[[770,815,.39],[1154,1173,.17],[1544,1570,.31],[1600,1625,.13]],
+sea:[[850,930,.25],[1154,1173,.2],[1544,1570,.42],[1600,1625,.13]]
+};
+function spec(y){
+ if(y<head)return ["header","header",0];
+ if(y<250)return ["upper","upper",0];
+ if(y<272)return ["upper","upper2",(y-250)/22];
+ if(y<323)return ["upper2","upper2",0];
+ if(y<350)return ["upper2","cards",(y-323)/27];
+ if(y<720)return ["cards","cards",0];
+ if(y<732)return ["cards","consult",(y-720)/12];
+ if(y<812)return ["consult","consult",0];
+ if(y<834)return ["consult","bottom",(y-812)/22];
+ if(y<904)return ["bottom","bottom",0];
+ if(y<930)return ["bottom","sea",(y-904)/26];
+ return ["sea","sea",0];
+}
+const clamp=x=>Math.max(0,Math.min(1,x));
+function fraction(x,segment){let n=0;for(const [l,r,f] of segment)n+=f*clamp((x-l)/(r-l));return n}
+function mapX(x,y,extra){const [l,r,z]=spec(y),t=z*z*(3-2*z);return x+extra*((1-t)*fraction(x,layers[l])+t*fraction(x,layers[r]))}
+const controls=[...root.querySelectorAll(".accion")].map(el=>({el,left:el.style.left,width:el.style.width,x:parseFloat(el.style.left)*W/100,w:parseFloat(el.style.width)*W/100,y:(parseFloat(el.style.top)+parseFloat(el.style.height)/2)*H/100}));
+const canvas=document.createElement("canvas");canvas.id="oceanus-panorama-lienzo";canvas.setAttribute("aria-hidden","true");root.insertBefore(canvas,root.querySelector(".accion"));
+const art=new Image();let src=null,last=0,raf=0;
+function restore(){doc.classList.remove("oceanus-panorama-adaptada");for(const c of controls){c.el.style.left=c.left;c.el.style.width=c.width}last=0}
+function prepare(){
+ if(!original.complete||original.naturalWidth!==1280||original.naturalHeight!==720||!art.complete||art.naturalWidth!==W||art.naturalHeight!==H)return false;
+ const base=document.createElement("canvas");base.width=W;base.height=H;
+ const c=base.getContext("2d",{willReadFrequently:true});c.imageSmoothingQuality="high";
+ c.drawImage(original,0,0,W,H);c.save();c.beginPath();c.rect(0,head,W,H-head);c.clip();c.drawImage(art,0,0,W,H);c.restore();
+ src=c.getImageData(0,0,W,H).data;return true;
+}
+function render(){
+ const ratio=innerWidth/innerHeight;
+ if(!doc.classList.contains("oceanus-aprobado-listo")||ratio<16/9+.004||ratio>2.5){restore();return}
+ if(!src&&!prepare())return;
+ const OW=Math.round(H*ratio),extra=OW-W;
+ if(extra<1){restore();return}
+ if(last===OW&&doc.classList.contains("oceanus-panorama-adaptada"))return;
+ canvas.width=OW;canvas.height=H;
+ const c=canvas.getContext("2d"),out=c.createImageData(OW,H),dst=out.data,map=new Float32Array(W);
+ for(let y=0;y<H;y++){
+  const [l,r,z]=spec(y),t=z*z*(3-2*z),a=layers[l],b=layers[r];
+  for(let x=0;x<W;x++)map[x]=x+extra*((1-t)*fraction(x,a)+t*fraction(x,b));
+  let j=0;
+  for(let x=0;x<OW;x++){
+   while(j<W-2&&map[j+1]<x)j++;
+   const q=clamp((x-map[j])/(map[j+1]-map[j]||1)),k=(y*W+j)*4,i=(y*OW+x)*4;
+   dst[i]=Math.round(src[k]+q*(src[k+4]-src[k]));dst[i+1]=Math.round(src[k+1]+q*(src[k+5]-src[k+1]));dst[i+2]=Math.round(src[k+2]+q*(src[k+6]-src[k+2]));dst[i+3]=255;
+  }
+ }
+ c.putImageData(out,0,0);
+ for(const b of controls){const l=mapX(b.x,b.y,extra),r=mapX(b.x+b.w,b.y,extra);b.el.style.left=(l/OW*100)+"%";b.el.style.width=((r-l)/OW*100)+"%"}
+ last=OW;doc.classList.add("oceanus-panorama-adaptada");
+}
+function request(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{try{render()}catch(e){restore();console.warn("Poseidón: encuadre original conservado")}})}
+original.addEventListener("load",request);art.addEventListener("load",request);art.src="./poseidon-modelos-integrados.webp";window.addEventListener("resize",request);request();
+})();</script></body></html>
