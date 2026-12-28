@@ -50,14 +50,13 @@ html body .mobile,html.oceanus-aprobado-listo body .mobile{display:flex!importan
   html.oceanus-aprobado-listo body>main:after {
     content:""; position:absolute; top:0; bottom:0; width:var(--lado);
     pointer-events:none; z-index:0; filter:none; opacity:1;
-    background-image:url('./poseidon-modelos-integrados.webp');
     background-repeat:no-repeat;
   }
   html.oceanus-aprobado-listo body>main:before {
-    left:0; right:auto; background-size:calc(var(--lado) * 32) 100%; background-position:left center;
+    left:0;right:auto;background:linear-gradient(to bottom,#101819 0%,#101819 5%,#af8749 5%,#af8749 5.2%,#334b50 5.2%,#4a3a38 22%,#3e3433 55%,#836d55 100%);
   }
   html.oceanus-aprobado-listo body>main:after {
-    right:0; left:auto; background-size:calc(var(--lado) * 160) 100%; background-position:right center;
+    right:0;left:auto;background:linear-gradient(to bottom,#102536 0%,#102536 5%,#af8749 5%,#af8749 5.2%,#344e62 5.2%,#70818b 23%,#d4a477 37%,#4b5d6b 56%,#0d2635 100%);
   }
   html.oceanus-aprobado-listo #oceanus-aprobado {z-index:1;}
 }
